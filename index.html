@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>活動出席率統計</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Attendance Console</p>
+          <h1>活動出席率統計</h1>
+        </div>
+        <div class="status-pill" id="statusPill">待上傳資料</div>
+      </header>
+
+      <section class="input-grid" aria-label="資料上傳">
+        <label class="upload-panel" for="excelInput">
+          <span class="panel-icon">01</span>
+          <span>
+            <strong>活動報名表</strong>
+            <small id="excelFileName">Excel / CSV</small>
+          </span>
+          <input id="excelInput" type="file" accept=".xlsx,.xls,.csv">
+        </label>
+
+        <label class="upload-panel" for="scanInput">
+          <span class="panel-icon">02</span>
+          <span>
+            <strong>紙本簽到單掃描檔</strong>
+            <small id="scanFileName">JPG / PNG / WEBP</small>
+          </span>
+          <input id="scanInput" type="file" accept="image/*">
+        </label>
+      </section>
+
+      <section class="action-row">
+        <button class="primary-button" id="analyzeButton" type="button" disabled>
+          開始比對
+        </button>
+        <button class="ghost-button" id="resetButton" type="button">
+          清除
+        </button>
+        <button class="ghost-button" id="downloadButton" type="button" disabled>
+          下載結果 CSV
+        </button>
+      </section>
+
+      <section class="progress-area" aria-live="polite">
+        <div class="progress-meta">
+          <span id="progressLabel">等待資料</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </section>
+
+      <section class="dashboard" id="dashboard" aria-label="統計結果">
+        <article class="metric-card accent">
+          <span>實際出席率</span>
+          <strong id="attendanceRate">--</strong>
+        </article>
+        <article class="metric-card">
+          <span>報名人數</span>
+          <strong id="registeredCount">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>出席人數</span>
+          <strong id="presentCount">0</strong>
+        </article>
+        <article class="metric-card warning">
+          <span>待確認</span>
+          <strong id="pendingCount">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>未到人數</span>
+          <strong id="absentCount">0</strong>
+        </article>
+      </section>
+
+      <section class="result-layout">
+        <article class="table-panel">
+          <div class="panel-heading">
+            <h2>比對明細</h2>
+            <span id="matchSummary">尚無結果</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>序號</th>
+                  <th>單位</th>
+                  <th>姓名</th>
+                  <th>狀態</th>
+                  <th>簽名欄筆跡</th>
+                  <th>表格列位置</th>
+                  <th>判定依據</th>
+                </tr>
+              </thead>
+              <tbody id="resultBody">
+                <tr>
+                  <td colspan="7" class="empty-cell">上傳資料後開始統計</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <aside class="ocr-panel">
+          <div class="panel-heading">
+            <h2>OCR 文字</h2>
+            <span id="ocrCount">0 字</span>
+          </div>
+          <textarea id="ocrText" spellcheck="false" placeholder="掃描檔解析文字會顯示在這裡，可人工修正印刷姓名後重新比對。"></textarea>
+          <button class="secondary-button" id="rerunButton" type="button" disabled>
+            使用目前文字重新比對
+          </button>
+        </aside>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
